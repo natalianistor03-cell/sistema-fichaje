@@ -13,7 +13,7 @@
 
 .app__contenedor {
   width: 100%;
-  max-width: 500px;
+  max-width: 570px;
   display: flex;
   flex-direction: column;
   gap: 22px;
