@@ -1,0 +1,481 @@
+/* src/App.css
+   Estación de fichaje: una ficha de cartulina kraft apoyada sobre la pared
+   de un taller. Sin degradados de ambiente ni brillos: el volumen viene de
+   sombras sólidas, tinta plana y una única cinta de aviso como gesto
+   atrevido del diseño. */
+
+.app {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px 64px;
+}
+
+.app__contenedor {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* La única nota de color "atrevida": una cinta de aviso de taller,
+   usada una sola vez, arriba del todo. */
+.app__cinta {
+  display: block;
+  height: 9px;
+  border-radius: 1px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-tinta-entrada) 0 9px,
+    var(--color-papel) 9px 18px
+  );
+}
+
+/* ---------- Reloj actual (sobre la pared, no sobre papel) ---------- */
+
+.reloj-actual {
+  text-align: center;
+}
+
+.reloj-actual__eyebrow {
+  display: block;
+  font-family: var(--fuente-display);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  color: var(--color-texto-pared-tenue);
+  margin-bottom: 6px;
+}
+
+.reloj-actual__fecha {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-pared-tenue);
+}
+
+.reloj-actual__hora {
+  margin: 4px 0 0;
+  font-family: var(--fuente-mono);
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto-pared);
+}
+
+/* ---------- Ficha de control: el elemento "firma" ---------- */
+/* El canto superior está recortado en zigzag, como el papel arrancado de
+   un taco de fichas de cartulina. Sombra sólida (no difuminada) para que
+   se lea como un objeto físico apoyado en la pared, no como un panel
+   flotante con brillo. */
+
+.control-fichaje {
+  position: relative;
+  background: var(--color-papel);
+  padding: 44px 36px 36px;
+  clip-path: polygon(
+    0% 10px, 4% 0, 8% 10px, 12% 0, 16% 10px, 20% 0, 24% 10px, 28% 0,
+    32% 10px, 36% 0, 40% 10px, 44% 0, 48% 10px, 52% 0, 56% 10px, 60% 0,
+    64% 10px, 68% 0, 72% 10px, 76% 0, 80% 10px, 84% 0, 88% 10px, 92% 0,
+    96% 10px, 100% 0, 100% 100%, 0% 100%
+  );
+  box-shadow: 0 14px 0 -6px var(--color-papel-sombra), 0 18px 20px rgba(0, 0, 0, 0.28);
+}
+
+.control-fichaje__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.control-fichaje__eyebrow {
+  font-family: var(--fuente-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  color: var(--color-tinta-tenue);
+  padding-top: 4px;
+}
+
+/* El sello de tinta: como el estampado de goma de un reloj real. */
+.control-fichaje__sello {
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  padding: 4px 9px;
+  border: 2px solid #911717;
+  color: #911717;
+  border-radius: 2px;
+  transform: rotate(-4deg);
+  background: rgba(63, 6, 6, 0.04);
+}
+
+.control-fichaje--trabajando .control-fichaje__sello {
+  border-color: #6c9117;
+  color: #6c9117;
+}
+.control-fichaje--pausa .control-fichaje__sello {
+  border-color: #e6872e;
+  color: #e6872e;
+}
+
+.control-fichaje__detalle {
+  margin: 10px 0 0;
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  color: var(--color-tinta-tenue);
+  text-align: center;
+}
+
+.control-fichaje__botones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+/* ---------- Contador split-flap ---------- */
+
+.contador-flap {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 20px 0 4px;
+  perspective: 240px;
+}
+
+.contador-flap__solapa {
+  display: inline-block;
+  min-width: 32px;
+  padding: 7px 3px;
+  background: var(--color-tinta-neutra);
+  color: var(--color-papel);
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1;
+  text-align: center;
+  border-radius: 3px;
+  position: relative;
+  transform-origin: 50% 100%;
+  animation: girar-solapa 0.32s ease-out;
+}
+
+/* Línea central de la solapa, como la bisagra de un tablero mecánico. */
+.contador-flap__solapa::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.contador-flap__separador {
+  align-self: center;
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--color-tinta-tenue);
+  padding: 0 1px;
+}
+
+.control-fichaje--trabajando .contador-flap__solapa {
+  background: var(--color-tinta-entrada);
+}
+.control-fichaje--pausa .contador-flap__solapa {
+  background: var(--color-tinta-pausa);
+}
+
+@keyframes girar-solapa {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* ---------- Botones: efecto de tecla mecánica ---------- */
+
+.boton {
+  border-radius: var(--radio-boton);
+  padding: 12px 18px;
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  background: var(--color-papel);
+  border: 2px solid var(--color-tinta);
+  color: var(--color-tinta);
+  box-shadow: 3px 3px 0 var(--color-tinta);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.boton:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--color-tinta);
+}
+
+.boton--entrada {
+  border-color: var(--color-tinta-entrada);
+  color: var(--color-tinta-entrada);
+  box-shadow: 3px 3px 0 var(--color-tinta-entrada);
+}
+.boton--entrada:active {
+  box-shadow: 0 0 0 var(--color-tinta-entrada);
+}
+
+.boton--pausa {
+  border-color: var(--color-tinta-pausa);
+  color: var(--color-tinta-pausa);
+  box-shadow: 3px 3px 0 var(--color-tinta-pausa);
+}
+.boton--pausa:active {
+  box-shadow: 0 0 0 var(--color-tinta-pausa);
+}
+
+.boton--salida {
+  border-color: var(--color-tinta-salida);
+  color: var(--color-tinta-salida);
+  box-shadow: 3px 3px 0 var(--color-tinta-salida);
+}
+.boton--salida:active {
+  box-shadow: 0 0 0 var(--color-tinta-salida);
+}
+
+/* ---------- Paneles inferiores ---------- */
+
+.app__paneles {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.historial-dia,
+.calendario {
+  min-width: 1;
+  background-color: var(--color-papel);
+  border-radius: 3px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 10px 0 -6px var(--color-papel-sombra), 0 14px 18px rgba(0, 0, 0, 0.24);
+}
+
+/* Papel rayado, como un libro de registro. */
+.historial-dia {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    var(--color-papel-linea) 28px
+  );
+}
+
+/* Papel cuadriculado, como una hoja de plano técnico. */
+.calendario {
+  background-image: repeating-linear-gradient(
+      0deg,
+      var(--color-papel-linea) 0,
+      var(--color-papel-linea) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-papel-linea) 0,
+      var(--color-papel-linea) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+}
+
+.historial-dia__cabecera,
+.calendario__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.historial-dia__eyebrow,
+.calendario__eyebrow {
+  font-family: var(--fuente-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  color: var(--color-tinta-tenue);
+}
+
+.historial-dia__total,
+.calendario__total {
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-tinta-entrada);
+}
+
+.historial-dia__vacio {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-tinta-tenue);
+}
+
+.historial-dia__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.historial-dia__entrada {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.historial-dia__numero {
+  font-family: var(--fuente-mono);
+  font-size: 0.68rem;
+  color: var(--color-tinta-tenue);
+}
+
+.historial-dia__marcas {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fuente-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.historial-dia__marca--entrada {
+  color: var(--color-tinta-entrada);
+}
+.historial-dia__marca--salida {
+  color: var(--color-tinta-salida);
+}
+
+.historial-dia__union {
+  width: 12px;
+  height: 1px;
+  background: var(--color-tinta-tenue);
+}
+
+.historial-dia__duracion {
+  margin-left: auto;
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+  color: var(--color-tinta);
+}
+
+.historial-dia__pausas {
+  flex-basis: 100%;
+  list-style: none;
+  margin: 2px 0 0 30px;
+  padding: 0;
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  color: var(--color-tinta-pausa);
+}
+
+.historial-dia__pausa-etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.62rem;
+  color: var(--color-tinta-tenue);
+  margin-right: 6px;
+}
+
+/* ---------- Calendario mensual ---------- */
+
+.calendario__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.calendario__dia-semana {
+  text-align: center;
+  font-family: var(--fuente-mono);
+  text-transform: uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  color: var(--color-tinta-tenue);
+  padding-bottom: 6px;
+}
+
+.calendario__celda {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 2px;
+  background: rgba(43, 40, 30, 0.02);
+}
+
+.calendario__numero {
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  color: var(--color-tinta-tenue);
+}
+
+.calendario__horas {
+  font-family: var(--fuente-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: var(--color-tinta-entrada);
+}
+
+.calendario__celda--fuera-de-mes {
+  opacity: 0.3;
+}
+
+.calendario__celda--fin-de-semana .calendario__numero {
+  color: var(--color-tinta-salida);
+  opacity: 0.7;
+}
+
+.calendario__celda--con-registro {
+  background: rgba(74, 58, 30, 0.09);
+}
+.calendario__celda--con-registro .calendario__numero {
+  color: var(--color-tinta);
+  font-weight: 600;
+}
+
+/* El día de hoy se marca como un sello más: borde y ligera rotación. */
+.calendario__celda--hoy {
+  background: rgba(74, 58, 30, 0.06);
+  border: 1.5px solid var(--color-tinta-entrada);
+  transform: rotate(-2deg);
+}
+.calendario__celda--hoy .calendario__numero {
+  color: var(--color-tinta-entrada);
+  font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 640px) {
+  .app__paneles {
+    flex-direction: row;
+  }
+  .historial-dia,
+  .calendario {
+    flex: 1;
+  }
+}

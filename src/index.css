@@ -1,0 +1,93 @@
+/* src/index.css
+   Variables de diseño global.
+
+   Concepto: una estación de fichaje real de taller. El fondo simula la
+   pared metálica pintada de una nave industrial; sobre ella se apoya una
+   ficha de cartulina kraft, como las que usan los relojes checadores
+   mecánicos (Amano, Simplex). La tinta de los sellos sigue la convención
+   real de esas máquinas: negro para entrada, rojo óxido para salida. */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600;700&display=swap");
+
+:root {
+  /* Pared de taller: verde-grafito, no el gris/negro genérico de interfaz. */
+  --color-pared: #2b322e;
+  --color-pared-borde: #3c453f;
+
+  /* Ficha de cartulina kraft. */
+  --color-papel: #e8dfc7;
+  --color-papel-sombra: #d9cfb1;
+  --color-papel-linea: rgba(43, 40, 30, 0.14);
+
+  /* Tinta sobre papel. */
+  --color-tinta: #2a2620;
+  --color-tinta-tenue: #6b6553;
+
+  /* Texto sobre la pared (fuera de la ficha). */
+  --color-texto-pared: #cfd3c9;
+  --color-texto-pared-tenue: #8d968c;
+
+  /* Tintas de sello, siguiendo la convención de los relojes checadores. */
+  --color-tinta-entrada: #4c3a1e; /* negro-sepia: sello de entrada */
+  --color-tinta-salida: #7a2e27; /* rojo óxido: sello de salida */
+  --color-tinta-pausa: #46607a; /* azul pizarra: pausa */
+  --color-tinta-neutra: #6b6553; /* gris: fuera de turno */
+
+  --fuente-display: "Space Grotesk", system-ui, sans-serif;
+  --fuente-cuerpo: "IBM Plex Sans", system-ui, sans-serif;
+  --fuente-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --radio-boton: 4px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-pared);
+  /* Rejilla técnica muy tenue, como un panel de plano de taller, en vez
+     de los degradados radiales "de ambiente" típicos de una IA. */
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+  color: var(--color-texto-pared);
+  font-family: var(--fuente-cuerpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-papel);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
